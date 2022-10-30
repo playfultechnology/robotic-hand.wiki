@@ -40,18 +40,17 @@ If desired, change the name of the interface by issuing `AT+NAME=Glove`:
 ```
 OKsetNAME:Glove
 ```
-The specific BLE functions can be retrieved using `AT+LUUID=?`
+The BLE Search UUID can be retrieved using `AT+LUUID=?`
 ```
 OK+LUUID=FFF0
 ```
 
-
-`AT+SUUID=?`
+The BLE Service UUID `AT+SUUID=?`
 ```
 OK+SUUID=FFE0
 ```
 
-`AT+TUUID=?`
+And the BLE Characteristic UUID `AT+TUUID=?`
 ```
 OK+TUUID=FFE1
 ```
