@@ -1,6 +1,6 @@
 The glove controller has an ATMega328 chip, which can be reprogrammed from the Arduino IDE by targetting the **Arduino Nano** board and (unusually), the **ATmega328P** processor (_not_ the "old bootloader" which is more common in imported clone boards)
 
-By default, this is configured to run in master mode (i.e. it connects to *other* Bluetooth devices), whereas I found it more convenient to operate as a slave device. So, first I uploaded some code to be able to pass AT commands from the serial monitor through to the BlueTooth module:
+It uses an [HC-08 Bluetooth module](http://www.hc01.com/products/6/), which is Bluetooth v4.0/BLE compatible, and also has a serial "passthrough". In order to retrieve and/or change the default values from the HC-08, I first uploaded code to be able to pass AT commands from the serial monitor through to the BlueTooth module:
 
 ```
 #include <SoftwareSerial.h>
@@ -21,14 +21,12 @@ void loop() {
     mySerial.write(Serial.read());
 }
 ```
-Having done that, I could retrieve information about the glove (remember to set "No line ending" in the serial monitor) by issuing the command:
+Having done that, I could retrieve information about the glove (remember to set "No line ending" in the serial monitor) by issuing the command `AT`:
 ```
-AT
 OK
 ```
-Find the connection information:
+To find further information, issue `AT+RX`:
 ```
-AT+RX
 Name:
 Role:Master
 Baud:9600,NONE
@@ -38,13 +36,22 @@ www.hc01.com
 www.hc01.com
 www.hc01.com
 ```
-Change to slave mode:
+If desired, change the name of the interface by issuing `AT+NAME=Glove`:
 ```
-AT+ROLE=S
-OK
-```
-If desired, change the name of the interface
-```
-AT+NAME=Glove
 OKsetNAME:Glove
+```
+The specific BLE functions can be retrieved using `AT+LUUID=?`
+```
+OK+LUUID=FFF0
+```
+
+
+`AT+SUUID=?`
+```
+OK+SUUID=FFE0
+```
+
+`AT+TUUID=?`
+```
+OK+TUUID=FFE1
 ```
